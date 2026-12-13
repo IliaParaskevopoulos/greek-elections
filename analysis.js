@@ -2068,7 +2068,7 @@ function swingometerView(context, blocs = false) {
       return at && { x: Number(at[1]), y: Number(at[2]) };
     };
     // the name as the maps write it ("Valencia", where the data has "València/Valencia")
-    const placeName = (record) => (level === "provinces" && PROVINCES[+record.code - 1] ? PROVINCES[+record.code - 1].replace(/-/g, "") : shortName(record.name));
+    const placeName = (record) => (level === "provinces" ? provinceName(record.code).join(" ").replace("- ", "") : shortName(record.name));
     const notes = [];
     // a line which bows, to be told by the eye from the straight arrows of the data: through a point to the side of the
     // middle of the way from the arrow to its note

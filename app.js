@@ -434,8 +434,12 @@ async function main() {
     ])
     // a new municipality is drawn within the old one unless every election on the map has figures for it
     const has = (records, code) => records.some((r) => r.code === code && +r.valid_votes)
-    const merged = level === 'municipalities' ? Object.keys(SPLITS).filter((code) => !has(rows, code) || (compared && !has(previousRows, code))) : []
-    const build = (atLevel, obstacles) => buildGeometry(topology, atLevel, WIDTH, HEIGHT, obstacles, merged, outlines)
+    const levelCodes = (atLevel) => Object.keys(SPLITS).filter((code) => code.length === (atLevel === 'provinces' ? 2 : 5))
+    const merged = ['municipalities', 'provinces'].includes(level) ? levelCodes(level).filter((code) => !has(rows, code) || (compared && !has(previousRows, code))) : []
+    // the constituencies of an election held before they were split, for the seats drawn over other maps
+    let provinceMerged = []
+    const build = (atLevel, obstacles) => buildGeometry(topology, atLevel, WIDTH, HEIGHT, obstacles, atLevel === level ? merged : atLevel === 'provinces' ? provinceMerged : [], outlines)
+    window.mergedProvinces = new Set(level === 'provinces' ? merged.map((code) => SPLITS[code]) : [])
     const geometry = build(level)
 
     // one record per region that has results
@@ -453,7 +457,7 @@ async function main() {
     }
     // where an area has been divided since, its figures then and now are not of the same place
     for (const [code, from] of Object.entries(SPLITS)) {
-        if (level === 'municipalities' && previous && results.has(code) && !previous.results.has(code)) previous.results.delete(from)
+        if (code.length === (level === 'provinces' ? 2 : 5) && previous && results.has(code) && !previous.results.has(code)) previous.results.delete(from)
     }
 
     // every list of parties has the biggest on top
@@ -472,11 +476,12 @@ async function main() {
         previousMeta?.levels.includes('provinces') ? provincial(previousMeta, previousElection) : null,
         provincial(meta, election, areaKind),
     ])
+    provinceMerged = levelCodes('provinces').filter((code) => !countryRows.some((r) => r.code === code))
     const national = {
         now: withStateSeats(countryOf(countryRows, parties), meta),
         before: earlierRows && withStateSeats(countryOf(earlierRows, [...previousMeta.parties, { id: 'other' }]), previousMeta),
         areas: readResults(areaRows, parties, new Map()),
-        areaName: (code) => places.find((p) => p.kind === areaKind && p.code === code)?.name || code,
+        areaName: (code) => areaRows.find((r) => r.code === code)?.name || places.find((p) => p.kind === areaKind && p.code === code)?.name || code,
     }
 
     const view = { meta, national, versus, type: drawn, host: type, swiping, level, parties, party, dorling, shaded, showNames, geometry, results, names, previous, comparison, population, merged }
@@ -538,7 +543,7 @@ async function main() {
         // and place by place: the communities on a map of communities, else the provinces
         const kind = level === 'ccaa' && meta.levels.includes('ccaa') ? 'ccaa' : 'provinces'
         const rows = kind === 'provinces' ? now.rows : await fetchCsv(`data/results/${election}/ccaa.csv?v=${encodeURIComponent(meta.generated)}`)
-        const nameOf = (code) => places.find((p) => p.kind === kind && p.code === code)?.name || code
+        const nameOf = (code) => rows.find((r) => r.code === code)?.name || places.find((p) => p.kind === kind && p.code === code)?.name || code
         // (a new element: the table listens for clicks on it)
         const table = document.getElementById('table')
         table.replaceWith(table.cloneNode(false))

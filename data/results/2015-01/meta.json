@@ -11,15 +11,13 @@
   "provinces",
   "ccaa"
  ],
- "seats": false,
- "nationalSeats": {
-  "syriza": 149,
-  "nd": 76,
-  "xa": 17,
-  "potami": 17,
-  "kke": 15,
-  "anel": 13,
-  "pasok": 13
+ "seats": true,
+ "stateSeats": {
+  "syriza": 5,
+  "nd": 4,
+  "xa": 1,
+  "potami": 1,
+  "kke": 1
  },
  "areas": {
   "municipalities": 325,

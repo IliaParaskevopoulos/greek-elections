@@ -167,7 +167,9 @@ function projectGeometry(geometry, project) {
 
 // municipalities created since the 2023 election: new code -> the code it was part of
 // municipalities split in 2019 (Kleisthenis): new code -> the code it was part of, drawn as one for earlier elections
-const SPLITS = {"16001": "16005", "27001": "27002", "27003": "27002", "28003": "28001", "28004": "28001", "51002": "51004", "52002": "52001"}
+// and constituencies split in December 2018: Athens B into B1, B2 and B3, Attica into East and West Attica
+const MERGED_NAMES = { 39: 'Athens B', 44: 'Attica' }
+const SPLITS = { 40: '39', 41: '39', 45: '44', "16001": "16005", "27001": "27002", "27003": "27002", "28003": "28001", "28004": "28001", "51002": "51004", "52002": "52001"}
 
 /**
  * @param {object} topology  es-atlas municipalities topology
@@ -193,11 +195,14 @@ function buildGeometry(topology, level, width, height, obstacles, merged = [], c
 
     const features = topojson.feature(topology, object).features.filter((f) => !excluded(f.id) && !merged.includes(f.id))
     // (a municipality may have been split in more than two: all its parts are joined)
-    for (const from of new Set(level === 'municipalities' ? merged.map((code) => SPLITS[code]) : [])) {
+    for (const from of new Set(merged.map((code) => SPLITS[code]))) {
         const codes = [from, ...merged.filter((code) => SPLITS[code] === from)]
         const parts = object.geometries.filter((g) => codes.includes(g.id))
         const parent = features.find((f) => f.id === from)
-        if (parent && parts.length === codes.length) parent.geometry = topojson.merge(topology, parts)
+        if (parent && parts.length === codes.length) {
+            parent.geometry = topojson.merge(topology, parts)
+            if (MERGED_NAMES[from]) parent.properties = { ...parent.properties, name: MERGED_NAMES[from] }
+        }
     }
     // the true area of each region, on the globe, for densities (which side of its outline is inside does not matter)
     const squareKilometres = new Map(

@@ -62,7 +62,7 @@ const PROVINCES = ["Drama", "Evros", "Kavala", "Xanthi", "Rhodope", "Thessa-loni
 
 /** A province name on one or two short lines: broken between words, or at the hyphen marked above. */
 function provinceName(id) {
-    const name = PROVINCES[+id - 1] || id
+    const name = (window.mergedProvinces?.has(id) && MERGED_NAMES[id]) || PROVINCES[+id - 1] || id
     const space = name.indexOf(' ')
     if (name.includes('-')) {
         const [a, b] = name.split('-')

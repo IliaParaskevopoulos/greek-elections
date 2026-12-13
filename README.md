@@ -16,8 +16,8 @@ Some twenty map types: winning party, winners sized by votes (Dorling cartogram)
 ## Notes on the data
 
 - National vote shares and turnout match the official results for every election.
-- Seats by constituency are shown for 2023 only. May 2023 seats come from the ministry; June 2023 seats are counted from the MPs elected (Wikipedia's list of members, `scripts/june2023_mps_by_constituency.txt`, with corrections), checked against each constituency's size and each party's total. The 15 nationwide (State) list seats are added to the national totals.
-- 2015 and 2019 used different constituencies (a single Athens B and Attica), so for those years the maps show votes and the national seat totals are listed under the map.
+- Seats by constituency are shown for every election; the national totals add the nationwide (State) list (15 seats in 2023, 12 before). May 2023 and July 2019 seats come from the ministry; June 2023 and both 2015 elections are counted from the MPs elected (Wikipedia's lists of members, see `scripts/*_seats_by_constituency.txt`), checked against each constituency's size and each party's total.
+- In 2015 Athens B and Attica were single constituencies (split in December 2018), so for 2015 they are drawn as one.
 - All elections are drawn on today's divisions. The 2015 results are by the 325 municipalities of the time, so Corfu, Kefalonia, Lesvos, Samos and Servia–Velvento are drawn as one for 2015; special polling stations are added to their constituency (shared by registered voters where one old constituency is now several).
 - Municipal figures cover each municipality's polling stations; constituency and region figures are the ministry's totals. Mount Athos does not vote.
 - The dots of "Where the votes are" are spread evenly within each municipality (no population grid).

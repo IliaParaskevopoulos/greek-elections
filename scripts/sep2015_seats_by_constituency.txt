@@ -1,0 +1,57 @@
+Achaea: SYRIZA 3, ND 1, PASOK 1, KKE 1, Potami 1, ANEL 1
+Aetolia-Acarnania: SYRIZA 2, ND 2, XA 1, PASOK 1, KKE 1
+Argolis: SYRIZA 1, ND 1, PASOK 1
+Arcadia: SYRIZA 1, ND 1, PASOK 1
+Arta: SYRIZA 2, ND 1
+Athens A: SYRIZA 4, ND 4, XA 1, PASOK 1, KKE 1, Potami 1, ANEL 1, EK 1
+Athens B: SYRIZA 17, ND 12, XA 3, PASOK 2, KKE 3, Potami 3, ANEL 2, EK 2
+Attica: SYRIZA 5, ND 4, XA 1, PASOK 1, KKE 1, Potami 1, ANEL 1, EK 1
+Boeotia: SYRIZA 1, ND 1, XA 1
+Kefalonia: SYRIZA 1
+Chalkidiki: SYRIZA 1, ND 1, XA 1
+Chania: SYRIZA 4
+Chios: SYRIZA 1, ND 1
+Corfu: SYRIZA 2, XA 1
+Corinthia: SYRIZA 3, ND 1
+Cyclades: SYRIZA 3, ND 1
+Dodecanese: SYRIZA 3, ND 1, PASOK 1
+Drama: SYRIZA 1, ND 1, PASOK 1
+Elis: SYRIZA 3, ND 1, PASOK 1
+Euboea: SYRIZA 4, ND 1, XA 1
+Evrytania: ND 1
+Evros: SYRIZA 3, ND 1
+Florina: SYRIZA 1, ND 1
+Grevena: SYRIZA 1
+Heraklion: SYRIZA 4, ND 1, PASOK 1, KKE 1, Potami 1
+Imathia: SYRIZA 3, ND 1
+Ioannina: SYRIZA 4, ND 1
+Kastoria: SYRIZA 1, ND 1
+Karditsa: SYRIZA 3, ND 1
+Kavala: SYRIZA 3, ND 1
+Kilkis: SYRIZA 1, ND 1, XA 1
+Kozani: SYRIZA 4, ND 1
+Lasithi: SYRIZA 1, ND 1
+Lefkada: ND 1
+Lesbos: SYRIZA 1, ND 1, KKE 1
+Larissa: SYRIZA 2, ND 2, Potami 1, KKE 1, ANEL 1, EK 1
+Magnesia: SYRIZA 3, ND 1, XA 1, KKE 1
+Messenia: SYRIZA 3, ND 1, XA 1
+Piraeus A: SYRIZA 4, ND 1, XA 1
+Piraeus B: SYRIZA 3, ND 1, XA 1, KKE 1, ANEL 1, EK 1
+Pella: SYRIZA 2, ND 1, XA 1
+Phocis: SYRIZA 1
+Phthiotis: SYRIZA 4, ND 1
+Pieria: SYRIZA 3, ND 1
+Preveza: SYRIZA 1, ND 1
+Rethymno: SYRIZA 1, ND 1
+Rhodope: SYRIZA 2, Potami 1
+Samos: SYRIZA 1
+Serres: SYRIZA 1, ND 2, PASOK 1, ANEL 1, EK 1
+Thesprotia: SYRIZA 1, ND 1
+Thessaloniki A: SYRIZA 6, ND 4, XA 1, PASOK 1, KKE 1, Potami 1, ANEL 1, EK 1
+Thessaloniki B: SYRIZA 2, ND 2, PASOK 1, Potami 1, KKE 1, ANEL 1, EK 1
+Trikala: SYRIZA 3, ND 1
+Xanthi: SYRIZA 3
+Zakynthos: SYRIZA 1
+Laconia: SYRIZA 1, ND 1, PASOK 1
+State: SYRIZA 5, ND 4, XA 1, PASOK 1, KKE 1
