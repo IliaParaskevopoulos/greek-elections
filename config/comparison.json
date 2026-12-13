@@ -1,0 +1,40 @@
+{
+ "groups": [],
+ "swings": [
+  {
+   "id": "nd-syriza",
+   "label": "Between SYRIZA and ND",
+   "left": [
+    "syriza"
+   ],
+   "right": [
+    "nd"
+   ],
+   "leftLabel": "SYRIZA",
+   "rightLabel": "ND"
+  },
+  {
+   "id": "blocs",
+   "label": "Between left and right blocs",
+   "left": [
+    "syriza",
+    "pasok",
+    "kke",
+    "plefsi",
+    "mera25",
+    "lae",
+    "kidiso"
+   ],
+   "right": [
+    "nd",
+    "el",
+    "spartiates",
+    "niki",
+    "xa",
+    "anel"
+   ],
+   "leftLabel": "the left (SYRIZA, PASOK, KKE and the parties to their left)",
+   "rightLabel": "the right (ND and the parties to its right)"
+  }
+ ]
+}

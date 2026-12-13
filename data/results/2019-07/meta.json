@@ -1,0 +1,66 @@
+{
+ "election": "2019-07",
+ "title": "Parliamentary election, 7 July 2019",
+ "titleEs": "Parliamentary election, 7 July 2019",
+ "status": "final",
+ "source": "Hellenic Ministry of Interior",
+ "asOf": "7 July 2019",
+ "generated": "2026-12-13T17:00+01:00",
+ "levels": [
+  "municipalities",
+  "provinces",
+  "ccaa"
+ ],
+ "seats": false,
+ "nationalSeats": {
+  "nd": 158,
+  "syriza": 86,
+  "pasok": 22,
+  "kke": 15,
+  "el": 10,
+  "mera25": 9
+ },
+ "areas": {
+  "municipalities": 332,
+  "provinces": 59,
+  "ccaa": 13
+ },
+ "parties": [
+  {
+   "id": "kke",
+   "label": "KKE",
+   "color": "#d0201b"
+  },
+  {
+   "id": "mera25",
+   "label": "MeRA25",
+   "color": "#ee6b2c"
+  },
+  {
+   "id": "syriza",
+   "label": "SYRIZA",
+   "color": "#c2187b"
+  },
+  {
+   "id": "pasok",
+   "label": "KINAL (PASOK)",
+   "color": "#1d9a4b"
+  },
+  {
+   "id": "nd",
+   "label": "New Democracy",
+   "color": "#1660c9"
+  },
+  {
+   "id": "el",
+   "label": "Greek Solution",
+   "color": "#32a9d8"
+  },
+  {
+   "id": "xa",
+   "label": "Golden Dawn",
+   "color": "#2b2b2b"
+  }
+ ],
+ "otherColor": "#9aa0ad"
+}

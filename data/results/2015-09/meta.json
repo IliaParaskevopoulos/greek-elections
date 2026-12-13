@@ -1,0 +1,78 @@
+{
+ "election": "2015-09",
+ "title": "Parliamentary election, 20 September 2015",
+ "titleEs": "Parliamentary election, 20 September 2015",
+ "status": "final",
+ "source": "Hellenic Ministry of Interior",
+ "asOf": "20 September 2015",
+ "generated": "2026-12-13T17:00+01:00",
+ "levels": [
+  "municipalities",
+  "provinces",
+  "ccaa"
+ ],
+ "seats": false,
+ "nationalSeats": {
+  "syriza": 145,
+  "nd": 75,
+  "xa": 18,
+  "pasok": 17,
+  "kke": 15,
+  "potami": 11,
+  "anel": 10,
+  "ek": 9
+ },
+ "areas": {
+  "municipalities": 325,
+  "provinces": 59,
+  "ccaa": 13
+ },
+ "parties": [
+  {
+   "id": "kke",
+   "label": "KKE",
+   "color": "#d0201b"
+  },
+  {
+   "id": "lae",
+   "label": "Popular Unity",
+   "color": "#9e1f3b"
+  },
+  {
+   "id": "syriza",
+   "label": "SYRIZA",
+   "color": "#c2187b"
+  },
+  {
+   "id": "pasok",
+   "label": "Democratic Coalition (PASOK–DIMAR)",
+   "color": "#1d9a4b"
+  },
+  {
+   "id": "potami",
+   "label": "To Potami",
+   "color": "#f29a2e"
+  },
+  {
+   "id": "ek",
+   "label": "Union of Centrists",
+   "color": "#a39a2a"
+  },
+  {
+   "id": "nd",
+   "label": "New Democracy",
+   "color": "#1660c9"
+  },
+  {
+   "id": "anel",
+   "label": "Independent Greeks",
+   "color": "#2f6f9f"
+  },
+  {
+   "id": "xa",
+   "label": "Golden Dawn",
+   "color": "#2b2b2b"
+  }
+ ],
+ "otherColor": "#9aa0ad"
+}

@@ -1,0 +1,187 @@
+ND,Nationwide*7
+ND,Athens A*5
+ND,Athens B1*7
+ND,Athens B2*4
+ND,Athens B3*9
+ND,Piraeus A*3
+ND,Piraeus B*4
+ND,Attica A*5
+ND,Attica B*3
+ND,Aetolia-Acarnania*3
+ND,Argolis
+ND,Arcadia
+ND,Arta
+ND,Achaea*3
+ND,Boeotia
+ND,Grevena
+ND,Drama
+ND,Dodecanese*4
+ND,Evros*3
+ND,Euboea*3
+ND,Evrytania
+ND,Zakynthos
+ND,Elis*3
+ND,Imathia*3
+ND,Heraklion*3
+ND,Thesprotia
+ND,Thessaloniki A*8
+ND,Thessaloniki B*3
+ND,Ioannina*2
+ND,Kavala*4
+ND,Karditsa*4
+ND,Kastoria
+ND,Corfu
+ND,Kefalonia
+ND,Kilkis
+ND,Kozani*2
+ND,Corinthia*3
+ND,Cyclades*4
+ND,Laconia*2
+ND,Larissa*3
+ND,Lasithi
+ND,Lesbos
+ND,Lefkada
+ND,Magnesia*3
+ND,Messenia*4
+ND,Xanthi
+ND,Pella*3
+ND,Pieria*3
+ND,Preveza
+ND,Rethymno
+ND,Rhodope
+ND,Samos
+ND,Serres*4
+ND,Trikala*3
+ND,Phthiotis*3
+ND,Florina
+ND,Phocis
+ND,Chalkidiki
+ND,Chania*3
+ND,Chios
+PASOK,Nationwide*2
+PASOK,Athens A
+PASOK,Athens B1
+PASOK,Athens B2
+PASOK,Athens B3
+PASOK,Attica A
+PASOK,Aetolia-Acarnania
+PASOK,Argolis
+PASOK,Arcadia
+PASOK,Achaea
+PASOK,Boeotia
+PASOK,Drama
+PASOK,Dodecanese
+PASOK,Euboea
+PASOK,Elis
+PASOK,Heraklion*2
+PASOK,Thessaloniki A
+PASOK,Ioannina
+PASOK,Corfu
+PASOK,Kilkis*2
+PASOK,Kozani
+PASOK,Laconia
+PASOK,Larissa
+PASOK,Lasithi
+PASOK,Lesbos
+PASOK,Xanthi
+PASOK,Rethymno
+PASOK,Rhodope
+PASOK,Chalkidiki
+PASOK,Chios
+KKE,Nationwide
+KKE,Athens A
+KKE,Athens B1*2
+KKE,Athens B2
+KKE,Athens B3*2
+KKE,Piraeus A
+KKE,Piraeus B
+KKE,Attica A
+KKE,Attica B
+KKE,Aetolia-Acarnania
+KKE,Achaea
+KKE,Euboea
+KKE,Heraklion
+KKE,Thessaloniki A
+KKE,Thessaloniki B
+KKE,Ioannina
+KKE,Larissa
+KKE,Lesbos
+KKE,Magnesia
+SYRIZA,Nationwide*3
+SYRIZA,Athens A*2
+SYRIZA,Athens B1*2
+SYRIZA,Athens B2*2
+SYRIZA,Athens B3*3
+SYRIZA,Piraeus A
+SYRIZA,Piraeus B
+SYRIZA,Attica A
+SYRIZA,Aetolia-Acarnania
+SYRIZA,Argolis
+SYRIZA,Arcadia
+SYRIZA,Arta
+SYRIZA,Achaea*2
+SYRIZA,Boeotia
+SYRIZA,Drama
+SYRIZA,Euboea
+SYRIZA,Elis
+SYRIZA,Ioannina
+SYRIZA,Heraklion
+SYRIZA,Thessaloniki A*3
+SYRIZA,Thessaloniki B
+SYRIZA,Corfu
+SYRIZA,Kilkis
+SYRIZA,Kozani
+SYRIZA,Corinthia
+SYRIZA,Larissa
+SYRIZA,Magnesia
+SYRIZA,Messenia
+SYRIZA,Xanthi
+SYRIZA,Pella
+SYRIZA,Preveza
+SYRIZA,Rhodope
+SYRIZA,Trikala
+SYRIZA,Phthiotis
+SYRIZA,Florina
+SYRIZA,Chalkidiki
+SYRIZA,Chania
+EL,Nationwide
+EL,Athens A
+EL,Athens B1
+EL,Athens B2
+EL,Athens B3
+EL,Piraeus B
+EL,Attica A
+EL,Drama
+EL,Imathia
+EL,Thessaloniki A
+EL,Thessaloniki B
+EL,Serres
+Spartans,Athens A*2
+Spartans,Athens B1
+Spartans,Athens B2
+Spartans,Athens B3
+Spartans,Piraeus B
+Spartans,Aetolia-Acarnania
+Spartans,Achaea
+Spartans,Thessaloniki A
+Spartans,Thessaloniki B
+Spartans,Heraklion
+Spartans,Larissa
+Niki,Nationwide
+Niki,Athens B3
+Niki,Attica A
+Niki,Achaea
+Niki,Thessaloniki A
+Niki,Thessaloniki B
+Niki,Athens A
+Niki,Athens B1
+Niki,Athens B2
+Niki,Euboea
+PE,Nationwide
+PE,Athens A
+PE,Athens B1
+PE,Athens B2
+PE,Athens B3
+PE,Attica A
+PE,Thessaloniki A
+PE,Thessaloniki B

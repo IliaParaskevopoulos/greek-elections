@@ -1,0 +1,72 @@
+{
+ "election": "2015-01",
+ "title": "Parliamentary election, 25 January 2015",
+ "titleEs": "Parliamentary election, 25 January 2015",
+ "status": "final",
+ "source": "Hellenic Ministry of Interior",
+ "asOf": "25 January 2015",
+ "generated": "2026-12-13T17:00+01:00",
+ "levels": [
+  "municipalities",
+  "provinces",
+  "ccaa"
+ ],
+ "seats": false,
+ "nationalSeats": {
+  "syriza": 149,
+  "nd": 76,
+  "xa": 17,
+  "potami": 17,
+  "kke": 15,
+  "anel": 13,
+  "pasok": 13
+ },
+ "areas": {
+  "municipalities": 325,
+  "provinces": 59,
+  "ccaa": 13
+ },
+ "parties": [
+  {
+   "id": "kke",
+   "label": "KKE",
+   "color": "#d0201b"
+  },
+  {
+   "id": "syriza",
+   "label": "SYRIZA",
+   "color": "#c2187b"
+  },
+  {
+   "id": "kidiso",
+   "label": "KIDISO",
+   "color": "#8fbf3f"
+  },
+  {
+   "id": "pasok",
+   "label": "PASOK",
+   "color": "#1d9a4b"
+  },
+  {
+   "id": "potami",
+   "label": "To Potami",
+   "color": "#f29a2e"
+  },
+  {
+   "id": "nd",
+   "label": "New Democracy",
+   "color": "#1660c9"
+  },
+  {
+   "id": "anel",
+   "label": "Independent Greeks",
+   "color": "#2f6f9f"
+  },
+  {
+   "id": "xa",
+   "label": "Golden Dawn",
+   "color": "#2b2b2b"
+  }
+ ],
+ "otherColor": "#9aa0ad"
+}

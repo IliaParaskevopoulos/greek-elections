@@ -1,0 +1,70 @@
+{
+ "election": "2023-05",
+ "title": "Parliamentary election, 21 May 2023",
+ "titleEs": "Parliamentary election, 21 May 2023",
+ "status": "final",
+ "source": "Hellenic Ministry of Interior",
+ "asOf": "21 May 2023",
+ "generated": "2026-12-13T16:00+01:00",
+ "levels": [
+  "municipalities",
+  "provinces",
+  "ccaa"
+ ],
+ "seats": true,
+ "stateSeats": {
+  "nd": 7,
+  "syriza": 4,
+  "pasok": 2,
+  "kke": 1,
+  "el": 1
+ },
+ "areas": {
+  "municipalities": 332,
+  "provinces": 59,
+  "ccaa": 13
+ },
+ "parties": [
+  {
+   "id": "kke",
+   "label": "KKE",
+   "color": "#d0201b"
+  },
+  {
+   "id": "plefsi",
+   "label": "Plefsi Eleftherias",
+   "color": "#7b3fb4"
+  },
+  {
+   "id": "mera25",
+   "label": "MeRA25",
+   "color": "#ee6b2c"
+  },
+  {
+   "id": "syriza",
+   "label": "SYRIZA",
+   "color": "#c2187b"
+  },
+  {
+   "id": "pasok",
+   "label": "PASOK–KINAL",
+   "color": "#1d9a4b"
+  },
+  {
+   "id": "nd",
+   "label": "New Democracy",
+   "color": "#1660c9"
+  },
+  {
+   "id": "niki",
+   "label": "Niki",
+   "color": "#e0a21b"
+  },
+  {
+   "id": "el",
+   "label": "Greek Solution",
+   "color": "#32a9d8"
+  }
+ ],
+ "otherColor": "#9aa0ad"
+}

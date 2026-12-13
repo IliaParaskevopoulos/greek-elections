@@ -1,0 +1,1676 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Greek parliamentary election results of May and June 2023 in interactive maps, down to the municipality." />
+    <meta name="theme-color" content="#ece6d8" />
+    <title>Greek election maps: results by municipality</title>
+    <meta name="claude:search" content="Interactive maps of Greece's 2023 parliamentary elections by municipality, constituency and region, adapted from Joseph Davies' Spanish election maps. Choose among some twenty map types: winners, party support, turnout, seats, cartograms, dot density, swing-o-meters and the change from May to June. Hover or search any place for its result." />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preload" href="fonts/source-sans-3-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/source-sans-3-latin-700.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @font-face {
+        font-family: 'Source Sans 3';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url(fonts/source-sans-3-greek-400-normal.woff2) format('woff2');
+        unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;
+      }
+      @font-face {
+        font-family: 'Source Sans 3';
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url(fonts/source-sans-3-greek-700-normal.woff2) format('woff2');
+        unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;
+      }
+      @font-face {
+        font-family: 'Source Sans 3';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url(fonts/source-sans-3-latin-400.woff2) format('woff2');
+        unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+      }
+      @font-face {
+        font-family: 'Source Sans 3';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url(fonts/source-sans-3-latin-ext-400.woff2) format('woff2');
+        unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Source Sans 3';
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url(fonts/source-sans-3-latin-700.woff2) format('woff2');
+        unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+      }
+      @font-face {
+        font-family: 'Source Sans 3';
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url(fonts/source-sans-3-latin-ext-700.woff2) format('woff2');
+        unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+      }
+      /* Source Sans 3 (SIL Open Font License, see fonts/LICENSE.txt), served from here: no request to a third party */
+      :root {
+        --font: 'Source Sans 3', Arial, Helvetica, sans-serif;
+      }
+      /* the map's own words too: eurostat-map names a font of its own */
+      #map text,
+      #draft text,
+      body .em-tooltip,
+      .em-zoom-hint {
+        font-family: var(--font) !important;
+      }
+
+      body {
+        background: #f6f3ec;
+        margin: 0;
+        padding: 16px;
+        font-family: var(--font);
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 18px;
+        margin-bottom: 14px;
+        font-size: 13px;
+        color: #555555;
+      }
+      nav label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      /* controls look like eurostat-map's boxes and buttons */
+      nav select,
+      nav button {
+        height: 32px;
+        border: 1px solid #d5d5d5;
+        border-radius: 5px;
+        background-color: #ffffff;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+        font: inherit;
+        color: #222222;
+        cursor: pointer;
+      }
+      nav select {
+        appearance: none;
+        padding: 0 30px 0 10px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23555' stroke-width='1.5'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 10px center;
+      }
+      nav button {
+        padding: 0 16px;
+        font-weight: bold;
+        background-color: #333333;
+        border-color: #333333;
+        color: #ffffff;
+      }
+      nav select:hover {
+        border-color: #999999;
+      }
+      nav button:hover:not(:disabled) {
+        background-color: #000000;
+      }
+      nav button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      nav input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        margin: 0;
+        accent-color: #333333;
+        cursor: pointer;
+      }
+      nav select:focus-visible,
+      nav button:focus-visible,
+      nav input:focus-visible {
+        outline: 2px solid #1a5fd0;
+        outline-offset: 2px;
+      }
+      nav [hidden] {
+        display: none;
+      }
+      #map-container {
+        position: relative;
+        max-width: 1130px;
+      }
+      /* on a wide screen the whole map is in sight at once, where the screen is tall enough for its words to stay
+         readable: no wider than lets its height (854 for 1130 across) fit under the bars */
+      html:not(.narrow) #map-container {
+        max-width: min(1130px, max(940px, calc((100vh - 175px) * 1.323)));
+      }
+      #loading {
+        position: absolute;
+        top: 80px;
+        left: 0;
+        right: 0;
+        margin: 0;
+        text-align: center;
+        font-size: 15px;
+        color: #555555;
+      }
+      #loading[hidden] {
+        display: none;
+      }
+      #loading::before {
+        content: '';
+        display: block;
+        width: 28px;
+        height: 28px;
+        margin: 0 auto 10px;
+        border: 3px solid #dddddd;
+        border-top-color: #555555;
+        border-radius: 50%;
+        animation: spin 0.9s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #loading::before {
+          animation: none;
+        }
+      }
+      #map {
+        max-width: 100%;
+        height: auto;
+      }
+      /* the halo of the titles is the colour of the page too */
+      #map .em-title,
+      #map .em-subtitle {
+        stroke: #f6f3ec;
+      }
+      /* behind the land, the colour of the page */
+      #map .em-sea {
+        fill: #f6f3ec;
+      }
+      /* eurostat-map custom geometries: the layers drawn over the statistical regions */
+      #map .regions path {
+        stroke: #ffffff;
+        stroke-width: 0.4px;
+        vector-effect: non-scaling-stroke;
+      }
+      /* thousands of areas: eurostat-map keeps their widths, without the cost of vector-effect while a phone moves them */
+      #map .regions.municipalities path,
+      #map .regions.dot-land path {
+        vector-effect: none;
+      }
+      #map .regions.municipalities path {
+        stroke-width: 0.05px;
+      }
+      #map .regions.backdrop path {
+        fill: #ffffff;
+        stroke: #dcd6ca;
+      }
+      #map .regions.backdrop.municipalities path {
+        stroke-width: 0.1px;
+      }
+      #map .borders path {
+        fill: none;
+        stroke: #a29a89;
+        stroke-width: 0.9px;
+        stroke-linejoin: round;
+        vector-effect: non-scaling-stroke;
+        pointer-events: none;
+      }
+      #map .borders.thin path {
+        stroke: #c8c1b1;
+        stroke-width: 0.35px;
+      }
+      /* the squares of the small multiples */
+      /* a faint edge keeps the palest squares apart from the page */
+      #map .regions.demers path {
+        stroke: rgba(0, 0, 0, 0.16);
+        stroke-width: 0.6px;
+      }
+      #map .regions.demers path.twin {
+        stroke: #000000;
+        stroke-width: 2px;
+      }
+      #map .em-label-panel-title,
+      #map .em-label-halo-panel-title {
+        font-size: 15px;
+        font-weight: bold;
+        fill: #4c4b4b;
+        text-anchor: start;
+      }
+      #map .em-label-panel-low,
+      #map .em-label-halo-panel-low,
+      #map .em-label-panel-high,
+      #map .em-label-halo-panel-high {
+        font-size: 12px;
+        fill: #4c4b4b;
+        text-anchor: end;
+      }
+      #map .em-label-panel-high,
+      #map .em-label-halo-panel-high {
+        text-anchor: start;
+      }
+      #map .borders.on-fill path {
+        stroke: #ffffff;
+        stroke-opacity: 0.85;
+      }
+      #map .borders.on-fill:not(.thin) path {
+        stroke-width: 0.8px;
+      }
+      #map .borders.coast path {
+        stroke: #b1aa9b;
+        stroke-width: 0.4px;
+      }
+      /* white needs more width than dark grey to be seen as well */
+      #map .borders.on-party path {
+        stroke-opacity: 1;
+      }
+      #map .borders.on-party:not(.thin):not(.coast) path {
+        stroke-width: 1.4px;
+      }
+      #map .borders.on-party.thin path {
+        stroke-width: 0.6px;
+      }
+      #map .borders.on-pale path {
+        stroke: #555555;
+      }
+      #map .borders.on-pale.thin path {
+        stroke: #6e6e6e;
+      }
+      /* Safari does not draw the shadow of eurostat-map's boxes on SVG shapes: an edge keeps them visible there */
+      #map .em-legend-background {
+        stroke: rgba(0, 0, 0, 0.09);
+        stroke-width: 1px;
+      }
+      /* the Canary Islands box is drawn exactly like the legend box (eurostat-map's .em-legend-background) */
+      #map .inset-box path {
+        fill: white;
+        /* an edge where Safari does not draw the shadow */
+        stroke: rgba(0, 0, 0, 0.09);
+        stroke-width: 1px;
+        vector-effect: non-scaling-stroke;
+        opacity: 0.9;
+        filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.25));
+        pointer-events: none;
+      }
+      #map .regions.seats path,
+      #map .regions.cartogram path {
+        stroke: #ffffff;
+        stroke-width: 1px;
+      }
+      #map .borders.seat-outlines path {
+        stroke: #8d8778;
+        stroke-width: 1px;
+        stroke-linecap: round;
+      }
+      #map .regions.anchors path {
+        fill: transparent;
+        stroke: none;
+      }
+      #map .tiles path {
+        fill: #eeeeee;
+        stroke: #bbbbbb;
+        stroke-width: 1px;
+      }
+      #map .em-label-background {
+        pointer-events: none;
+      }
+      /* the names on symbols are as large as those of the cities of the other maps */
+      #map .em-label-cell,
+      #map .em-label-halo-cell {
+        font-size: 12px;
+        font-weight: bold;
+        text-anchor: middle;
+        pointer-events: none;
+      }
+      #map .em-label-cell.seat,
+      #map .em-label-halo-cell.seat {
+        font-size: 11.5px;
+      }
+      #map .em-label-cell.tile,
+      #map .em-label-halo-cell.tile {
+        font-size: 12px;
+      }
+      /* names in the sized squares: plain letters, white on dark shades */
+      #map .em-label-square {
+        font-size: 12px;
+        font-weight: bold;
+        text-anchor: middle;
+        pointer-events: none;
+      }
+      #map .em-label-square.on-dark {
+        fill: #ffffff;
+      }
+      #map .em-label-square.on-light {
+        fill: #1a1a1a;
+      }
+      #map .em-label-halo-square {
+        display: none;
+      }
+      #map .em-label-city-title,
+      #map .em-label-halo-city-title {
+        font-family: var(--font);
+        font-size: 12px;
+        font-weight: bold;
+        text-anchor: start;
+        fill: #4c4b4b;
+        pointer-events: none;
+      }
+      /* like the title of eurostat-map's legend */
+      #map .em-label-inset-title,
+      #map .em-label-halo-inset-title {
+        font-family: var(--font);
+        font-size: 15px;
+        font-weight: bold;
+        text-anchor: start;
+        fill: #4c4b4b;
+        pointer-events: none;
+      }
+      #map .em-placename,
+      #map .em-placename-halo {
+        font-weight: bold;
+        pointer-events: none;
+      }
+      /* names a shade softer than black, as dark as the titles: black would compete with the colours of the data */
+      #map .em-placename,
+      #map .em-label-city,
+      #map .em-label-cell {
+        fill: #4c4b4b;
+      }
+      #map .em-label-marker,
+      #map .em-placename-marker {
+        fill: #4c4b4b;
+      }
+      #map .em-placename-halo {
+        fill: none;
+        stroke: #ffffff;
+        stroke-linejoin: round;
+      }
+      /* soft halos under the place names: wide enough to part the letters from the map, faint enough to leave it seen */
+      #map .em-placename-halo,
+      #map .em-label-halo-city {
+        stroke: #ffffff;
+        stroke-width: 4px;
+        stroke-opacity: 0.82;
+        stroke-linejoin: round;
+      }
+      /* the seats drawn over the winners */
+      #map .seat-overlay path {
+        stroke: #ffffff;
+        stroke-width: 0.9px;
+        pointer-events: none;
+      }
+      /* the shapes which cast the shadow are not themselves painted */
+      #map .land-shadow path {
+        fill: none;
+        stroke: none;
+      }
+      #map.no-names .em-placenames {
+        display: none;
+      }
+      #map .em-label-city,
+      #map .em-label-halo-city {
+        font-size: 12px;
+        font-weight: bold;
+        pointer-events: none;
+      }
+      /* room for the columns of results: eurostat-map's tooltips are 300px wide at most by default */
+      /* more specific than eurostat-map's own rule, which holds tooltips to 150px on small screens */
+      body .em-tooltip {
+        --em-tooltip-max-width: min(500px, 94vw);
+        --em-tooltip-max-height: 70vh;
+      }
+      .results {
+        border-collapse: collapse;
+        white-space: nowrap;
+      }
+      .results td,
+      .results th {
+        padding: 1px 6px;
+        text-align: right;
+      }
+      .results td:first-child {
+        text-align: left;
+      }
+      /* a bar for the share now and, below, a thinner grey one for the share at the earlier election */
+      .results td.bars {
+        width: 90px;
+        min-width: 90px;
+        padding: 1px 2px;
+      }
+      .bar {
+        display: block;
+        height: 9px;
+        border-radius: 0 3px 3px 0;
+      }
+      .bar.earlier {
+        height: 4px;
+        margin-top: 2px;
+        background: #a8a8a8;
+        border-radius: 0 2px 2px 0;
+      }
+      .bar.key {
+        display: inline-block;
+        width: 16px;
+        margin: 0 5px 1px 0;
+      }
+      /* what the map shows, in the table of the place */
+      .results tr.shown td,
+      .summary.shown {
+        font-weight: 700;
+      }
+      .results td.change {
+        color: #555555;
+      }
+      .swatch {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        margin-right: 5px;
+      }
+      .summary {
+        margin-top: 4px;
+        font-size: 12px;
+      }
+      nav #options {
+        display: none;
+      }
+      #panel-close,
+      #views {
+        display: none;
+      }
+      /* a column of the maps beside the map, on wide screens */
+      @media (min-width: 1200px) {
+        body {
+          display: grid;
+          grid-template-columns: 190px minmax(0, 1fr);
+          column-gap: 20px;
+          align-items: start;
+        }
+        #views {
+          display: block;
+          position: sticky;
+          top: 12px;
+          max-height: calc(100vh - 24px);
+          overflow-y: auto;
+        }
+        /* the column does the choosing */
+        nav label.main {
+          display: none;
+        }
+      }
+      #views h2 {
+        margin: 4px 0 8px 6px;
+        font-size: 13px;
+        font-weight: bold;
+        color: #555555;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      #views ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      #views a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 5px 6px;
+        border-radius: 6px;
+        font-size: 12.5px;
+        line-height: 1.25;
+        color: #333333;
+        text-decoration: none;
+      }
+      #views em {
+        display: block;
+        font-size: 11px;
+        font-weight: normal;
+        color: #6b6557;
+      }
+      #views a:hover {
+        background: #f1f1f1;
+      }
+      #views a[aria-current] {
+        background: #e8eef8;
+        font-weight: bold;
+      }
+      #views svg {
+        flex: none;
+        border-radius: 3px;
+        background: #ffffff;
+        box-shadow: 0 0 0 1px #dddddd;
+      }
+      #map .regions.dots path {
+        stroke: none;
+      }
+      #map .regions.dot-land path {
+        fill: #ffffff;
+        stroke: none;
+      }
+      /* while a map of municipalities under symbols or dots moves, its land is drawn as the provinces */
+      #map .land-still {
+        display: none;
+        pointer-events: none;
+      }
+      #map.moving .land-still {
+        display: inline;
+      }
+      #map .land-still path {
+        fill: #ffffff;
+        stroke: none;
+      }
+      #map.moving :is(.regions.backdrop, .regions.dot-land, .regions.places) {
+        display: none;
+      }
+      /* the true outlines behind a cartogram of areas apart */
+      #map .regions.ghost path {
+        fill: #ffffff;
+        stroke: #c8c1b1;
+        stroke-width: 0.6px;
+      }
+      #map .em-swipe-label {
+        font-family: var(--font) !important;
+      }
+      #map .regions.vote-dots path {
+        fill: none;
+        stroke-linecap: round;
+        /* a little see-through, so that dots on one another show both */
+        stroke-opacity: 0.75;
+        /* the dots keep their size on screen as the map is zoomed */
+        vector-effect: non-scaling-stroke;
+      }
+      /* the black dot which marks a city would be taken for a dot of the data */
+      #map.dot-map .em-label-marker {
+        display: none;
+      }
+      #map .regions.places path {
+        fill: transparent;
+        stroke: none;
+      }
+      /* results place by place */
+      #table {
+        max-width: 1110px;
+        margin: 22px 10px 0;
+        font-size: 13px;
+        color: #333333;
+      }
+      #table summary {
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: bold;
+        color: #4c4b4b;
+        padding: 6px 0;
+      }
+      #table .note {
+        margin: 4px 0 8px;
+        color: #666666;
+        font-size: 12px;
+      }
+      #table .scroll {
+        background: #ffffff;
+        overflow: auto;
+        max-height: 70vh;
+        border: 1px solid #e3e3e3;
+        border-radius: 5px;
+      }
+      #table table {
+        width: 100%;
+        border-collapse: collapse;
+        white-space: nowrap;
+      }
+      #table thead th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background: #f6f6f6;
+        border-bottom: 1px solid #dddddd;
+      }
+      #table th,
+      #table td {
+        padding: 5px 8px;
+        text-align: left;
+        font-weight: normal;
+      }
+      #table .number {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      #table tbody tr:nth-child(even) {
+        background: #fafafa;
+      }
+      #table tbody tr:hover {
+        background: #eef2f8;
+      }
+      #table button {
+        border: 0;
+        background: none;
+        padding: 0;
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        text-align: inherit;
+      }
+      #table thead button {
+        font-weight: bold;
+      }
+      #table th[aria-sort="ascending"] button::after {
+        content: " \25B2";
+      }
+      #table th[aria-sort="descending"] button::after {
+        content: " \25BC";
+      }
+      #table button.place {
+        color: #0e47cb;
+        text-decoration: underline;
+      }
+      #table button:focus-visible {
+        outline: 2px solid #1a5fd0;
+        outline-offset: 2px;
+      }
+      #table i {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        margin-right: 5px;
+        vertical-align: -1px;
+      }
+      .narrow #table {
+        margin: 14px 0 0;
+      }
+      /* the place column stays in view while the table scrolls sideways */
+      .narrow #table tbody th {
+        position: sticky;
+        left: 0;
+        background-color: #ffffff;
+      }
+      /* for keyboards: shown only when reached */
+      .skip {
+        position: absolute;
+        left: 8px;
+        top: -60px;
+        z-index: 2000;
+        padding: 8px 14px;
+        border-radius: 5px;
+        background: #333333;
+        color: #ffffff;
+        font-size: 14px;
+      }
+      .skip:focus {
+        top: 8px;
+      }
+      #message {
+        color: #a00;
+      }
+      /* phones: one control per line, large enough to touch, and the map across the whole screen */
+      .narrow body {
+        padding: 8px;
+      }
+      /* the map choice and the search on top, then a row of small buttons; the other controls open on request */
+      .narrow nav {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 8px;
+        font-size: 14px;
+      }
+      .narrow nav label {
+        display: flex;
+        width: 100%;
+        min-height: 40px;
+      }
+      .narrow nav label[hidden],
+      .narrow nav:not(.open) .extra {
+        display: none;
+      }
+      .narrow nav .main {
+        order: -3;
+      }
+      .narrow nav .search {
+        order: 0;
+      }
+      .narrow nav .extra {
+        order: 1;
+      }
+      .narrow nav label > span:first-child {
+        min-width: 56px;
+      }
+      .narrow nav label > input + span {
+        min-width: 0;
+      }
+      .narrow nav select,
+      .narrow nav input[type='search'],
+      .narrow nav input[type="search"] {
+        flex: 1;
+        min-width: 0;
+        width: auto;
+        height: 40px;
+        /* smaller text makes phones zoom in on the field */
+        font-size: 16px;
+      }
+      .narrow nav input[type='checkbox'],
+      .narrow nav input[type="checkbox"] {
+        width: 22px;
+        height: 22px;
+      }
+      .narrow nav button {
+        order: -1;
+        height: 36px;
+        padding: 0 9px;
+        font-weight: normal;
+        font-size: 13px;
+        color: #222222;
+        background-color: #ffffff;
+        border-color: #d5d5d5;
+      }
+      .narrow nav button:hover:not(:disabled) {
+        background-color: #eeeeee;
+      }
+      .narrow nav #options {
+        display: inline-block;
+      }
+      @media (max-width: 340px) {
+        .narrow nav button#options {
+          padding: 0 5px;
+        }
+      }
+      .narrow nav #options {
+        flex: none;
+      }
+      .narrow nav #options::after {
+        content: ' ▾';
+      }
+      .narrow nav.open #options::after {
+        content: ' ▴';
+      }
+      .narrow nav {
+        flex-wrap: wrap;
+        column-gap: 6px;
+      }
+      .narrow #search-results {
+        left: 0;
+        right: 0;
+        top: 44px;
+      }
+      .narrow #search-results li {
+        padding: 11px 12px;
+      }
+      /* on a phone a place is searched for among the options, or found by zooming and tapping */
+      .narrow nav:not(.open) .search {
+        display: none;
+      }
+      /* the results of the place tapped: a panel at the foot of the screen, not a box over the map */
+      html.narrow body .em-tooltip {
+        position: fixed;
+        top: auto !important;
+        bottom: 0;
+        left: 0 !important;
+        width: 100%;
+        max-width: none;
+        max-height: 55vh;
+        --em-tooltip-max-width: 100vw;
+        --em-tooltip-max-height: 55vh;
+        --em-tooltip-bounds-width: 100vw;
+        --em-tooltip-bounds-height: 55vh;
+        --em-tooltip-placement-height: 55vh;
+        box-sizing: border-box;
+        border-radius: 12px 12px 0 0;
+        box-shadow: 0 -3px 14px rgba(0, 0, 0, 0.25);
+      }
+      html.narrow body .em-tooltip .em-tooltip-bar {
+        padding: 12px 52px 12px 14px;
+        font-size: 17px;
+        font-weight: bold;
+      }
+      html.narrow body .em-tooltip .em-tooltip-text {
+        max-width: 100%;
+        padding: 8px 14px 14px;
+      }
+      html.narrow body .em-tooltip .results {
+        width: 100%;
+      }
+      html.narrow #panel-close:not([hidden]) {
+        display: block;
+        position: fixed;
+        z-index: 100000000;
+        right: 6px;
+        width: 36px;
+        height: 36px;
+        border: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.15);
+        font-size: 24px;
+        line-height: 1;
+        color: #ffffff;
+        cursor: pointer;
+      }
+      /* Safari would make a list as wide as the text of the option chosen, wider than the screen: it may shrink, and
+         the nav may not grow past the screen */
+      .narrow nav {
+        max-width: 100%;
+        min-width: 0;
+      }
+      .narrow nav label {
+        min-width: 0;
+        max-width: 100%;
+      }
+      .narrow nav label select {
+        flex: 1 1 0;
+        width: 0;
+        max-width: 100%;
+        text-overflow: ellipsis;
+        /* the text of the chosen option still counts towards the page's width without this */
+        overflow: hidden;
+      }
+      .sideways #map-container {
+        margin-left: auto;
+        margin-right: auto;
+        width: fit-content;
+      }
+      /* the smallest phones: the row of buttons stays one row */
+      @media (max-width: 359px) {
+        .narrow nav button {
+          padding: 0 6px;
+          font-size: 12px;
+        }
+        .narrow nav #options::after {
+          content: '';
+        }
+      }
+      .narrow #map .em-title {
+        font-size: 16px;
+      }
+      .narrow #map .em-subtitle {
+        font-size: 12px;
+      }
+      .narrow #map .em-label-inset-title,
+      .narrow #map .em-label-halo-inset-title {
+        font-size: 13px;
+      }
+      .narrow #map .em-label-city-title,
+      .narrow #map .em-label-halo-city-title {
+        font-size: 11px;
+      }
+      /* the source, with its links, large enough to read and to touch */
+      .narrow #map .em-footnote {
+        font-size: 12px;
+      }
+      .narrow #map .em-label-city,
+      .narrow #map .em-label-halo-city {
+        font-size: 10px;
+      }
+      .narrow .em-tooltip .results {
+        font-size: 12px;
+      }
+      .narrow .results td,
+      .narrow .results th {
+        padding: 1px 3px;
+      }
+      .narrow .results td.bars {
+        width: 50px;
+        min-width: 50px;
+      }
+      .narrow #summary {
+        margin: 14px 0 0;
+      }
+      .narrow #summary ul,
+      .narrow #summary .note {
+        padding-left: 0;
+        margin-left: 0;
+      }
+      /* the place search */
+      nav .search {
+        position: relative;
+      }
+      nav input[type='search'],
+      nav input[type="search"] {
+        height: 32px;
+        width: 210px;
+        box-sizing: border-box;
+        border: 1px solid #d5d5d5;
+        border-radius: 5px;
+        padding: 0 10px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+        font: inherit;
+        color: #222222;
+      }
+      #search-results {
+        position: absolute;
+        top: 36px;
+        left: 0;
+        z-index: 1000;
+        min-width: 260px;
+        max-height: 300px;
+        overflow-y: auto;
+        margin: 0;
+        padding: 4px 0;
+        list-style: none;
+        background: #ffffff;
+        border-radius: 5px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+        color: #222222;
+      }
+      #search-results li {
+        padding: 6px 10px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      #search-results li[aria-selected='true'],
+      #search-results li[aria-selected="true"],
+      #search-results li:hover {
+        background: #eef2f8;
+      }
+      #search-results small {
+        color: #666666;
+        margin-left: 6px;
+      }
+      /* the national result below the map */
+      #summary {
+        max-width: 1110px;
+        margin: 18px 10px 0;
+        color: #333333;
+        font-size: 13px;
+      }
+      #summary h2 {
+        font-size: 15px;
+        margin: 0 0 10px;
+        color: #4c4b4b;
+      }
+      #summary .row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 4px;
+      }
+      #summary .year {
+        width: 34px;
+        color: #555555;
+      }
+      #summary .stack {
+        position: relative;
+        flex: 1;
+        display: flex;
+        gap: 2px;
+        height: 30px;
+      }
+      #summary .stack.earlier {
+        height: 12px;
+        opacity: 0.55;
+      }
+      #summary .segment {
+        flex-basis: 0;
+        min-width: 1px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        font-weight: bold;
+        font-size: 12px;
+      }
+      #summary .segment:hover,
+      #summary .segment:focus-visible {
+        outline: 2px solid #000000;
+        outline-offset: 0;
+      }
+      /* a tick above the bar: across it, it would run through the numbers */
+      #summary .majority {
+        position: absolute;
+        top: -9px;
+        height: 11px;
+        border-left: 2px solid #000000;
+        pointer-events: none;
+      }
+      #summary ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 18px;
+        margin: 12px 0 0;
+        padding: 0 0 0 44px;
+        list-style: none;
+      }
+      #summary small {
+        color: #666666;
+      }
+      #summary .note {
+        margin: 8px 0 0 44px;
+        color: #666666;
+        font-size: 12px;
+      }
+      /* the bar across the top: the name of the site and what can be done with the map */
+      #toolbar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: -16px -16px 14px;
+        padding: 8px 16px;
+        background: #ece6d8;
+        border-bottom: 1px solid #d9d1be;
+      }
+      #toolbar .brand small {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 12px;
+        font-weight: normal;
+        line-height: 1.3;
+        color: #5f594c;
+      }
+      #toolbar .brand span {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        line-height: 1.25;
+      }
+      #toolbar .brand {
+        margin: 0 auto 0 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 17px;
+        font-weight: bold;
+        color: #333333;
+      }
+      #toolbar .tools {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      #toolbar .tool {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        box-sizing: border-box;
+        min-width: 36px;
+        height: 36px;
+        padding: 0 10px;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        background: none;
+        font: 13px var(--font);
+        white-space: nowrap;
+        text-decoration: none;
+        color: #222222;
+        cursor: pointer;
+      }
+      #toolbar .tool:hover:not(:disabled) {
+        background: #ddd5c2;
+      }
+      #toolbar .tool:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      #toolbar .tool:focus-visible,
+      #info button:focus-visible,
+      #info a:focus-visible {
+        outline: 2px solid #1a5fd0;
+        outline-offset: 1px;
+      }
+      /* buttons known by their symbol: the words are for screen readers */
+      #toolbar .symbol span,
+      .narrow #toolbar #share span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      #toolbar .tool {
+        position: relative;
+      }
+      .share {
+        position: relative;
+      }
+      #share-menu {
+        position: absolute;
+        z-index: 1001;
+        top: 40px;
+        right: 0;
+        min-width: 170px;
+        margin: 0;
+        padding: 4px 0;
+        list-style: none;
+        background: #ffffff;
+        border-radius: 5px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+      }
+      #share-menu a,
+      #share-menu button {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 9px 14px;
+        border: 0;
+        background: none;
+        font: 14px var(--font);
+        text-align: left;
+        text-decoration: none;
+        color: #222222;
+        cursor: pointer;
+      }
+      #share-menu a:hover,
+      #share-menu button:hover {
+        background: #eef2f8;
+      }
+      .language {
+        position: relative;
+      }
+      #language-menu {
+        position: absolute;
+        z-index: 1001;
+        top: 40px;
+        right: 0;
+        min-width: 150px;
+        margin: 0;
+        padding: 4px 0;
+        list-style: none;
+        background: #ffffff;
+        border-radius: 5px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+      }
+      #language-menu button {
+        display: block;
+        width: 100%;
+        min-height: 40px;
+        padding: 8px 14px;
+        border: 0;
+        background: none;
+        font: 15px var(--font);
+        text-align: left;
+        color: #222222;
+        cursor: pointer;
+      }
+      #language-menu button[aria-current] {
+        font-weight: bold;
+        background: #f1ede3;
+      }
+      #language-menu button:hover {
+        background: #eef2f8;
+      }
+      @media (min-width: 1200px) {
+        #toolbar {
+          grid-column: 1 / -1;
+        }
+      }
+      .narrow #toolbar {
+        gap: 6px;
+        margin: -8px -8px 8px;
+        padding: 5px 8px;
+      }
+      .narrow #toolbar .brand {
+        font-size: 15px;
+      }
+      .narrow #toolbar .brand small {
+        font-size: 11px;
+      }
+      @media (max-width: 380px) {
+        .narrow #toolbar .brand span {
+          white-space: normal;
+          font-size: 13px;
+        }
+      }
+      .narrow #toolbar .tools {
+        gap: 2px;
+      }
+      .narrow #toolbar .tool {
+        min-width: 40px;
+        height: 40px;
+        padding: 0 8px;
+      }
+      .narrow #share-menu a,
+      .narrow #share-menu button {
+        padding: 12px 16px;
+        font-size: 16px;
+      }
+      /* about the site, in a window over the page */
+      #info {
+        box-sizing: border-box;
+        width: min(760px, calc(100% - 24px));
+        max-height: min(86vh, 900px);
+        padding: 0;
+        border: 0;
+        border-radius: 12px;
+        background: #f6f3ec;
+        color: #333333;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      #info::backdrop {
+        background: rgba(30, 28, 24, 0.5);
+      }
+      #info .close {
+        position: sticky;
+        float: right;
+        top: 10px;
+        margin: 10px 10px 0 0;
+        width: 40px;
+        height: 40px;
+        border: 0;
+        border-radius: 50%;
+        background: #ffffff;
+        font: 24px/1 var(--font);
+        color: #333333;
+        cursor: pointer;
+      }
+      #info section {
+        padding: 6px 24px 22px;
+      }
+      /* the window in the page's language only */
+      html[lang='es'] #info section:not([lang='es']),
+      html[lang='en'] #info section:not([lang='en']),
+      html[lang='de'] #info section:not([lang='de']),
+      html[lang='fr'] #info section:not([lang='fr']) {
+        display: none;
+      }
+      #info h2 {
+        margin: 14px 40px 8px 0;
+        font-size: 20px;
+        line-height: 1.25;
+      }
+      #info h3 {
+        margin: 20px 0 10px;
+        font-size: 15px;
+      }
+      #info a {
+        color: #0e47cb;
+      }
+      /* the maps as cards, each with the sketch of its technique */
+      #info ul {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      #info li {
+        display: flex;
+      }
+      #info li a {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 12px;
+        border-radius: 8px;
+        background: #ffffff;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        font-size: 13px;
+        line-height: 1.3;
+        text-decoration: none;
+        color: #222222;
+      }
+      #info li a:hover {
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+      }
+      #info li svg {
+        flex: none;
+        border-radius: 3px;
+        box-shadow: 0 0 0 1px #dddddd;
+      }
+      /* the key above the map on phones */
+      .narrow #map .em-legend-label {
+        font-size: 12px;
+      }
+      .narrow #map .em-legend-title,
+      .narrow #map .em-color-legend-title,
+      .narrow #map .em-size-legend-title {
+        font-size: 13px;
+      }
+      /* a phone: the choice of map and the options in one line, so that the map comes sooner */
+      .narrow nav {
+        row-gap: 6px;
+        margin-bottom: 4px;
+      }
+      .narrow nav label.main {
+        order: -3;
+        flex: 1 1 0;
+        width: 0;
+      }
+      .narrow nav label.main > span:first-child {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      .narrow nav #options {
+        order: -2;
+        height: 40px;
+      }
+      /* notes written on a map */
+      #map .em-annotations .annotation-note-title {
+        fill: #222222;
+        font-weight: 700;
+        font-size: 13px;
+      }
+      #map .em-annotations .annotation-note-label {
+        fill: #333333;
+        font-size: 12px;
+      }
+      #map .em-annotations .annotation-connector path,
+      #map .em-annotations .annotation-connector circle {
+        stroke: #555555;
+      }
+      /* the button which saves the map, in the corner of the map */
+      #export.on-map {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        height: 32px;
+        padding: 0 10px;
+        border: 1px solid #c9c1ad;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.92);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+        font: 13px var(--font);
+        color: #222222;
+        cursor: pointer;
+      }
+      #export.on-map:hover:not(:disabled) {
+        background: #ffffff;
+      }
+      #export.on-map:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      #export.on-map:focus-visible {
+        outline: 2px solid #1a5fd0;
+        outline-offset: 1px;
+      }
+      .narrow #export.below {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        height: 40px;
+        margin: 8px 0;
+      }
+      /* boxes to tick share a line where they fit, and need less height than a list to choose from */
+      .narrow nav label:has(> input[type='checkbox']) {
+        width: auto;
+        min-height: 28px;
+        margin-right: 12px;
+      }
+      .narrow nav label[hidden] {
+        display: none !important;
+      }
+      .narrow nav:not(.open) label.extra {
+        display: none !important;
+      }
+      /* type in order of importance: title, subtitle, key, and the source smallest of all */
+      .narrow #map .em-title {
+        font-size: 17px;
+      }
+      .narrow #map .em-subtitle {
+        font-size: 13px;
+      }
+      .narrow #map .em-legend-label {
+        font-size: 12px;
+      }
+      .narrow #map .em-label-inset-title,
+      .narrow #map .em-label-halo-inset-title {
+        font-size: 11px;
+      }
+      .narrow #map .em-footnote {
+        font-size: 10px;
+      }
+      .narrow #map .em-label-cell.tile,
+      .narrow #map .em-label-halo-cell.tile,
+      .narrow #map .em-label-cell.seat {
+        font-size: 8px;
+      }
+      /* rows and headings of the table a finger can hit, and its summary */
+      .narrow #table summary {
+        min-height: 44px;
+        box-sizing: border-box;
+        padding: 12px 0;
+      }
+      .narrow #table thead th button,
+      .narrow #table tbody button.place {
+        min-height: 40px;
+        min-width: 40px;
+        padding-top: 4px;
+        padding-bottom: 4px;
+      }
+      .narrow #table td,
+      .narrow #table tbody th {
+        padding-top: 0;
+        padding-bottom: 0;
+      }
+      .narrow #table td {
+        height: 40px;
+      }
+      /* tall enough for a finger; the thinner bar of the election before stays within its own height, clear of the key */
+      .narrow #summary .stack {
+        height: 34px;
+      }
+      .narrow #summary .stack.earlier {
+        height: 18px;
+      }
+      /* a phone held sideways has little height: one line for the bar, no byline */
+      .sideways #toolbar {
+        padding-top: 2px;
+        padding-bottom: 2px;
+        margin-bottom: 4px;
+      }
+      .sideways #toolbar .brand small {
+        display: none;
+      }
+      .sideways nav label.main select,
+      .sideways nav #options {
+        height: 34px;
+      }
+      /* the titles as dark as each other */
+      #map .em-subtitle {
+        fill: #4c4b4b;
+        fill-opacity: 1;
+        font-weight: normal;
+      }
+      .sideways #map-container {
+        margin-left: auto;
+        margin-right: auto;
+        width: fit-content;
+      }
+    </style>
+    <!-- visits counted by GoatCounter: no cookies, nothing personal -->
+  </head>
+  <body>
+    <a class="skip" href="#map-container" data-es="Ir al mapa">Skip to the map</a>
+    <header id="toolbar">
+      <h1 class="brand">
+        <span>Greek election maps</span>
+        <small>after Joseph Davies’ Spanish election maps</small>
+      </h1>
+      <div class="tools">
+        <button id="export" class="tool" type="button" disabled>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
+        <span data-es="Exportar PNG">Export PNG</span>
+      </button>
+        <div class="share">
+        <button id="share" class="tool" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="share-menu" disabled>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>
+          <span data-es="Compartir">Share</span>
+        </button>
+        <ul id="share-menu" hidden></ul>
+      </div>
+        <div class="language">
+          <button id="language" class="tool" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="language-menu">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>
+          </button>
+          <ul id="language-menu" hidden></ul>
+        </div>
+        <button id="info-button" class="tool symbol" type="button" aria-haspopup="dialog" title="About this site" data-es-title="Sobre este sitio">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>
+          <span data-es="Sobre este sitio">About this site</span>
+        </button>
+        <a
+        class="tool symbol github"
+        href="https://github.com/joewdavies/spanish-election-map"
+        target="_blank"
+        rel="noopener"
+        aria-label="GitHub"
+        title="GitHub"
+        ><svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a
+      >
+      </div>
+    </header>
+    <aside id="views" aria-label="Maps / Mapas"></aside>
+    <main>
+    <nav>
+      <label class="extra"
+        ><span data-es="Elecciones">Election</span>
+        <select id="select-election"></select
+      ></label>
+      <label class="main"
+        ><span data-es="Mapa">Map</span>
+        <select id="select-map"></select
+      ></label>
+      <label id="variant-control" class="extra" hidden
+        ><span data-es="Mostrar como">Show as</span>
+        <select id="select-variant"></select
+      ></label>
+      <label class="extra"
+        ><span data-es="Nivel">Level</span>
+        <select id="select-level"></select
+      ></label>
+      <label id="party-control" class="extra" hidden
+        ><span data-es="Partido">Party</span>
+        <select id="select-party"></select
+      ></label>
+      <label id="shade-control" class="extra" hidden
+        ><input id="shade" type="checkbox" />
+        <span data-es="Sombrear según % de voto"
+          >Shade by winner's % of vote</span
+        ></label
+      >
+      <label id="compare-control" class="extra" hidden
+        ><input id="compare" type="checkbox" />
+        <span id="compare-label"></span></label
+      >
+      <label id="how-control" class="extra" hidden
+        ><span data-es="Comparación">Comparison</span>
+        <select id="select-how"></select
+      ></label>
+      <label id="versus-control" class="extra" hidden
+        ><input id="versus" type="checkbox" />
+        <span>Swipe between SYRIZA and ND</span></label
+      >
+      <label id="seats-control" class="extra" hidden
+        ><input id="seats" type="checkbox" />
+        <span data-es="Mostrar escaños">Show seats</span></label
+      >
+      <label id="weight-control" class="extra" hidden
+        ><input id="weight" type="checkbox" />
+        <span data-es="Anchura según los votos">Arrow width by votes</span></label
+      >
+      <label id="swipe-control" class="extra" hidden
+        ><input id="swipe" type="checkbox" />
+        <span id="swipe-label"></span></label
+      >
+      <label id="joined-control" class="extra" hidden
+        ><input id="joined" type="checkbox" />
+        <span data-es="Mantener las zonas unidas">Keep areas joined</span></label
+      >
+      <label id="dorling-control" class="extra" hidden
+        ><input id="dorling" type="checkbox" />
+        <span data-es="Separar los círculos (sin solapes)"
+          >Separate circles (no overlaps)</span
+        ></label
+      >
+      <label id="names-control" class="extra" hidden
+        ><input id="names" type="checkbox" />
+        <span id="names-label">Place names</span></label
+      >
+      <label id="search-control" class="search" hidden>
+        <span data-es="Buscar lugar">Find place</span>
+        <input id="search" type="search" placeholder="Municipality or constituency" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" autocomplete="off" disabled />
+        <ul id="search-results" role="listbox" hidden></ul>
+        <span id="search-status" role="status"></span>
+      </label>
+      <button id="options" type="button" aria-expanded="false" data-es="Opciones">Options</button>
+    </nav>
+    <p id="message" hidden></p>
+    <div id="map-container" tabindex="-1">
+      <p id="loading" role="status" data-es="Cargando el mapa…">Loading the map…</p>
+      <svg id="map"></svg>
+    </div>
+    <button id="panel-close" type="button" aria-label="Close / Cerrar" hidden>×</button>
+    <section id="summary" hidden></section>
+    <section id="table" hidden></section>
+    <dialog id="info" aria-label="About this site / Sobre este sitio">
+      <button type="button" class="close" aria-label="Close / Cerrar">×</button>
+      <section lang="en">
+        <h2>Greece’s parliamentary elections, 2015–2023, in maps</h2>
+        <p>Interactive maps of the vote for the Hellenic Parliament in the last five national elections (January and September 2015, July 2019, May and June 2023), by municipality, constituency and region: who leads in each place, each party’s share, turnout, seats and the change between the two elections. Cartograms size each place by its votes, because land does not vote.</p>
+        <h3>All the maps</h3>
+        <ul>
+          <li><a href="?map=winner">Winning party</a></li>
+          <li><a href="?map=dorling">Winners, sized by votes</a></li>
+          <li><a href="?map=share">Support for one party</a></li>
+          <li><a href="?map=turnout">Turnout</a></li>
+          <li><a href="?map=seats">Seats in Parliament</a></li>
+          <li><a href="?map=multiples">Party strongholds</a></li>
+          <li><a href="?map=blend">ND, SYRIZA and PASOK compared</a></li>
+          <li><a href="?map=striped">How the vote split</a></li>
+          <li><a href="?map=pie">Vote split as pies</a></li>
+          <li><a href="?map=contiguous">Area by votes</a></li>
+          <li><a href="?map=faded">Winners where people live</a></li>
+          <li><a href="?map=tileseats">Seats by constituency</a></li>
+          <li><a href="?map=tiles">Votes by constituency</a></li>
+          <li><a href="?map=stripes">Vote split across the land</a></li>
+          <li><a href="?map=dots">Where the votes are</a></li>
+          <li><a href="?map=flipped">Flipped between ND and SYRIZA</a></li>
+          <li><a href="?map=nobody">Votes for nobody</a></li>
+          <li><a href="?map=mushroom">SYRIZA against ND, in halves</a></li>
+          <li><a href="?map=swingometer">Swing-o-meter: SYRIZA and ND</a></li>
+          <li><a href="?map=swingblocs">Swing-o-meter: the left and the right</a></li>
+        </ul>
+        <p>Seats: the 285 seats of the 59 constituencies are drawn on the maps; the 15 seats of the nationwide (State) list are added to the national totals below the map. June 2023 constituency seats are counted from the MPs elected, as listed on Wikipedia, and checked against each constituency’s size and each party’s total. May 2023 seats come from the ministry’s results. For 2015 and 2019, whose constituencies were drawn differently (Athens B and Attica were single constituencies), the maps show votes only and the seats won are listed below the map.</p>
+        <p>Earlier elections on today’s map: all elections are shown on today’s 332 municipalities and 59 constituencies. The 2015 results are by the 325 municipalities of the time, so Corfu, Kefalonia, Lesvos, Samos and Servia–Velvento are drawn as one; their special polling stations are added to their constituency, shared by registered voters where one old constituency is now several. The 2019 figures are the ministry’s own, already on today’s divisions.</p>
+        <p>Votes: municipal figures cover the polling stations of each municipality; constituency and region figures are the ministry’s own totals, which also include special polling stations. Mount Athos does not vote. Municipality names are in Greek; search also accepts them in Latin letters. The dots of “Where the votes are” are spread evenly within each municipality, as no population grid was used.</p>
+        <p>Data: Hellenic Ministry of Interior (ekloges.ypes.gr), via <a href="https://github.com/GrigorisLionis/Elektion-Data-Scraper">GrigorisLionis/Elektion-Data-Scraper</a> (2019, 2023) and <a href="https://github.com/ppetoumenos/election_data_gr">ppetoumenos/election_data_gr</a> (2015). Boundaries: Kleisthenis municipalities, via <a href="https://github.com/vasileios-sarigiannis/Greek_Electoral_Analysis_2023_2024">vasileios-sarigiannis</a>. Interface, map types and code: <a href="https://github.com/joewdavies/spanish-election-map">Spanish election maps</a> by <a href="https://bsky.app/profile/joewdavies.bsky.social">@joewdavies</a> (EUPL-1.2), made with <a href="https://github.com/eurostat/eurostat-map">eurostat-map</a>, adapted for Greece.</p>
+      </section>
+    </dialog>
+    </main>
+    <noscript><p>Los mapas necesitan JavaScript. The maps need JavaScript.</p></noscript>
+
+    <script src="vendor/d3.min.js"></script>
+    <script src="vendor/topojson-client.min.js"></script>
+    <script src="vendor/eurostatmap.min.js"></script>
+    <script src="translations.js"></script>
+    <script src="i18n.js"></script>
+    <script src="geometry.js"></script>
+    <script src="names.js"></script>
+    <script src="tooltip.js"></script>
+    <script src="analysis.js"></script>
+    <script src="titles.js"></script>
+    <script src="search.js"></script>
+    <script src="summary.js"></script>
+    <script src="table.js"></script>
+    <script src="share.js"></script>
+    <script src="panel.js"></script>
+    <script src="views.js"></script>
+    <script src="info.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
